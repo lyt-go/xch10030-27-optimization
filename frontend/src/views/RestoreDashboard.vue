@@ -181,7 +181,8 @@
 import { onMounted, ref } from 'vue'
 import { fetchJson } from '@/api/client'
 
-interface SimpleDict { [key: string]: unknown }
+// 跨模块接口返回结构动态且层级深，仪表板按宽松字典读取，避免 unknown 被收窄为 never。
+type SimpleDict = Record<string, any>
 
 const health = ref<SimpleDict | null>(null)
 const healthState = ref<'loading' | 'ready' | 'error'>('loading')
